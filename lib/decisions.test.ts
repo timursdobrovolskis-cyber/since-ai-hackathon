@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseStoredDecisions } from "./decisions.ts";
+import { parseStoredDecisions, saveStoredDecisions } from "./decisions.ts";
 
 const valid = {
   "alert-1": {
@@ -33,4 +33,20 @@ test("starts empty for invalid JSON or non-object storage", () => {
   assert.deepEqual(parseStoredDecisions("{not-json"), {});
   assert.deepEqual(parseStoredDecisions(JSON.stringify([])), {});
   assert.deepEqual(parseStoredDecisions(null), {});
+});
+
+test("saves decisions through browser storage", () => {
+  let saved = "";
+  const storage = { setItem: (_key: string, value: string) => { saved = value; } };
+
+  assert.equal(saveStoredDecisions(storage, "decisions", valid), true);
+  assert.deepEqual(JSON.parse(saved), valid);
+});
+
+test("returns false when browser storage rejects a write", () => {
+  const storage = {
+    setItem: () => { throw new Error("storage unavailable"); },
+  };
+
+  assert.equal(saveStoredDecisions(storage, "decisions", valid), false);
 });

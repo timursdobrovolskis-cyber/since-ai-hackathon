@@ -5,8 +5,9 @@ Spec: the welcome landing spec (kept outside the repo). Built in parts, each sho
 ## Subsequent maintenance
 
 - Added typed validation for persisted operator decisions. Malformed or stale `localStorage` entries are ignored instead of entering application state.
+- Browser storage writes are now failure-safe, so unavailable or quota-exceeded storage does not interrupt in-memory decisions.
 - Added regression tests for valid, malformed, non-object, and invalid-JSON storage values.
-- Baseline validation on 22 Nov 2026: 56 tests pass and the production build passes.
+- Validation on 22 Nov 2026: 58 tests pass and the production build passes.
 
 ## Done
 

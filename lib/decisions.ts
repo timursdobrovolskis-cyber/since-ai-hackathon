@@ -30,3 +30,17 @@ export function parseStoredDecisions(value: string | null): Record<string, Decis
     return {};
   }
 }
+
+/** Keep an in-memory decision usable when browser persistence is unavailable. */
+export function saveStoredDecisions(
+  storage: Pick<Storage, "setItem">,
+  key: string,
+  decisions: Record<string, Decision>,
+): boolean {
+  try {
+    storage.setItem(key, JSON.stringify(decisions));
+    return true;
+  } catch {
+    return false;
+  }
+}
