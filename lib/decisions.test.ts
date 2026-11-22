@@ -29,6 +29,28 @@ test("drops malformed entries while keeping valid decisions", () => {
   );
 });
 
+test("drops decisions whose map key does not match their case id", () => {
+  assert.deepEqual(
+    parseStoredDecisions(
+      JSON.stringify({
+        "wrong-key": valid["alert-1"],
+      }),
+    ),
+    {},
+  );
+});
+
+test("drops decisions with invalid optional fields", () => {
+  assert.deepEqual(
+    parseStoredDecisions(
+      JSON.stringify({
+        "alert-1": { ...valid["alert-1"], finding: "invented" },
+      }),
+    ),
+    {},
+  );
+});
+
 test("starts empty for invalid JSON or non-object storage", () => {
   assert.deepEqual(parseStoredDecisions("{not-json"), {});
   assert.deepEqual(parseStoredDecisions(JSON.stringify([])), {});
