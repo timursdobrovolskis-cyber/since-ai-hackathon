@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { buildCases } from "@/lib/cases";
 import { loadAlerts, loadFleet, loadPump, loadTrackRecord } from "@/lib/data";
+import { parseStoredDecisions, saveStoredDecisions } from "@/lib/decisions";
 import { SHIFT_HOUR } from "@/lib/labels";
 import type { TrackRecord } from "@/lib/trust";
 import type { Alert, Case, Decision, Finding, Fleet, PumpData } from "@/lib/types";
@@ -66,15 +67,19 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = localStorage.getItem(STORE_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only available after mount
-      if (saved) setDecisions(JSON.parse(saved));
+      setDecisions(parseStoredDecisions(saved));
     } catch {
-      // A damaged log should not stop the app. It starts empty instead.
+      // Browser storage can be unavailable in privacy-restricted contexts.
     }
   }, []);
 
   const save = (next: Record<string, Decision>) => {
     setDecisions(next);
-    localStorage.setItem(STORE_KEY, JSON.stringify(next));
+    try {
+      saveStoredDecisions(localStorage, STORE_KEY, next);
+    } catch {
+      // Privacy modes can block access to the localStorage getter itself.
+    }
   };
 
   const decide: App["decide"] = (decision) => {
