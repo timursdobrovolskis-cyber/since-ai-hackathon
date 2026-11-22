@@ -2,6 +2,12 @@
 
 Spec: the welcome landing spec (kept outside the repo). Built in parts, each shown to Jona before the next.
 
+## Subsequent maintenance
+
+- Added typed validation for persisted operator decisions. Malformed or stale `localStorage` entries are ignored instead of entering application state.
+- Added regression tests for valid, malformed, non-object, and invalid-JSON storage values.
+- Baseline validation on 22 Nov 2026: 56 tests pass and the production build passes.
+
 ## Done
 
 - Part 1: `/welcome`, styled after meuze.ai: ink and white, one accent blue, Geist and JetBrains Mono, no logo and no headline.
