@@ -6,6 +6,7 @@ Spec: the welcome landing spec (kept outside the repo). Built in parts, each sho
 
 - Added typed validation for persisted operator decisions. Malformed or stale `localStorage` entries are ignored instead of entering application state.
 - Browser storage writes are now failure-safe, so unavailable or quota-exceeded storage does not interrupt in-memory decisions.
+- The package is explicitly ES module based, removing Node warnings while discovering TypeScript test files.
 - Added regression tests for valid, malformed, non-object, and invalid-JSON storage values.
 - Validation on 22 Nov 2026: 58 tests pass and the production build passes.
 
